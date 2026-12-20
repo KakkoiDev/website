@@ -17,8 +17,6 @@ export default function Navigation({ locale = "en", path = "/", translated = tru
         {nav.logo}
       </Link>
       <nav aria-label={nav.label} className="flex flex-wrap items-center gap-x-4 text-[14px]">
-        <Link href={`${prefix}/now/`} aria-current={path === "/now/" ? "page" : undefined} className={link}>{nav.now}</Link>
-        <Link href={`${prefix}/links/`} aria-current={path === "/links/" ? "page" : undefined} className={link}>{nav.links}</Link>
         {translated && <Link href={`${other === "ja" ? "/ja" : ""}${path}`} lang={other} hrefLang={other} className={`${link} ${other === "ja" ? "font-jp" : "font-sans"}`}>
           {nav.switchLabel}
         </Link>}
