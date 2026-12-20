@@ -1,5 +1,5 @@
 import Navigation from "@/components/Navigation";
-import { contactEmail, dictionary, socialLinks, vcardPath } from "@/data";
+import { dictionary } from "@/data";
 import { Phrases } from "@/data/dictionary";
 import { withBasePath } from "@/lib/base-path";
 import { Locale } from "@/type";
@@ -116,38 +116,6 @@ export default function Home({ locale }: { locale: Locale }) {
           </ul>
         </section>
 
-        <section
-          id="contact"
-          className={`border-t border-black ${s.contactSection}`}
-        >
-          <h2 className={s.h2}>{t.contact.heading}</h2>
-          <div lang="en" className={`flex ${s.links}`}>
-            <a href={`mailto:${contactEmail}`} className={link}>
-              {contactEmail}
-            </a>
-            {socialLinks.map(({ label, href }) => (
-              <a
-                key={href}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={link}
-              >
-                {label}
-              </a>
-            ))}
-            {/* A file in public/, so the base path is added by hand. No
-                download attribute: served as text/vcard, a phone opens the
-                contact card directly instead of saving a file. */}
-            <a
-              href={withBasePath(vcardPath)}
-              lang={locale === "ja" ? "ja" : undefined}
-              className={`${link} ${s.vcard}`}
-            >
-              {t.contact.addToContacts}
-            </a>
-          </div>
-        </section>
       </main>
 
       <footer lang={locale === "ja" ? "en" : undefined} className={`${column} text-muted ${s.footer}`}>

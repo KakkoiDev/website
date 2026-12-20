@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { card, contactEmail, vcardPath } from "@/data";
+import { card, vcardPath } from "@/data";
 import { withBasePath } from "@/lib/base-path";
 import { qrCode } from "@/lib/qr";
 
@@ -59,9 +59,6 @@ export default function Card() {
             <span lang="ja" className="font-jp">
               {card.addToContacts.ja}
             </span>
-          </a>
-          <a href={`mailto:${contactEmail}`} className={link}>
-            {contactEmail}
           </a>
         </div>
       </main>
